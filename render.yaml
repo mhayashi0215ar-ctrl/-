@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: congest-dashboard
+    env: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && pip install gunicorn
+    startCommand: gunicorn -k eventlet -w 1 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: ADMIN_PASSCODE
+        value: 1234
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: true
